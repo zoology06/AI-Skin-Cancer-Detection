@@ -1,0 +1,1 @@
+image_id,true_label,experiment_1_prediction,experiment_2_prediction,experiment_1_confidence,experiment_2_confidence,same_prediction,confidence_difference,e1_correct,e2_correct,both_correct,both_wrong,e1_only_correct,e2_only_correct

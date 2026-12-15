@@ -1,0 +1,51 @@
+{
+    "experiment": "Experiment 6 - Square Root Balanced Sampling",
+    "architecture": "MobileNetV2",
+    "sampling": "Inverse square root class frequency",
+    "loss": "Sparse Categorical Crossentropy",
+    "image_size": [
+        160,
+        160
+    ],
+    "batch_size": 8,
+    "head_epochs": 12,
+    "fine_epochs": 8,
+    "head_learning_rate": 0.0003,
+    "fine_learning_rate": 5e-06,
+    "unfreeze_last_layers": 30,
+    "training_images": 6981,
+    "validation_images": 1532,
+    "steps_per_epoch": 873,
+    "class_names": [
+        "akiec",
+        "bcc",
+        "bkl",
+        "df",
+        "mel",
+        "nv",
+        "vasc"
+    ],
+    "class_distribution": {
+        "akiec": 222,
+        "bcc": 361,
+        "bkl": 772,
+        "df": 71,
+        "mel": 773,
+        "nv": 4683,
+        "vasc": 99
+    },
+    "sampling_probabilities": {
+        "akiec": 0.1577333657610349,
+        "bcc": 0.12369337992545873,
+        "bkl": 0.0845846209770032,
+        "df": 0.2789143656175226,
+        "mel": 0.08452989135562958,
+        "nv": 0.0343429801509607,
+        "vasc": 0.2362013962123904
+    },
+    "head_best_validation_macro_f1": 0.45308414793569873,
+    "fine_best_validation_macro_f1": 0.4675444716789824,
+    "selected_phase": "Fine-tuning",
+    "best_validation_macro_f1": 0.4675444716789824,
+    "final_model_path": "models/mobilenet_v6_sqrt_balanced_final.keras"
+}

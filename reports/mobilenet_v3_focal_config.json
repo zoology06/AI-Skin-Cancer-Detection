@@ -1,0 +1,27 @@
+{
+    "architecture": "MobileNetV2",
+    "image_size": [
+        160,
+        160
+    ],
+    "batch_size": 8,
+    "focal_gamma": 2.0,
+    "sampling": "Balanced sampling",
+    "class_weights": null,
+    "head_learning_rate": 0.001,
+    "fine_learning_rate": 1e-05,
+    "epochs_head": 12,
+    "epochs_fine": 8,
+    "classes": [
+        "akiec",
+        "bcc",
+        "bkl",
+        "df",
+        "mel",
+        "nv",
+        "vasc"
+    ],
+    "training_images": 6981,
+    "validation_images": 1532,
+    "steps_per_epoch": 873
+}

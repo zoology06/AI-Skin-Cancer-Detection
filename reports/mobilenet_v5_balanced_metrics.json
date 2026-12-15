@@ -1,0 +1,118 @@
+{
+    "model": "MobileNetV2",
+    "experiment": "Balanced Sampling",
+    "experiment_number": 5,
+    "training_loss": "Sparse Categorical Crossentropy",
+    "sampling_strategy": "Equal probability per class",
+    "model_path": "models/mobilenet_v5_balanced_final.keras",
+    "class_names_path": "models/mobilenet_v5_balanced_class_names.json",
+    "image_size": [
+        160,
+        160
+    ],
+    "test_images": 1502,
+    "test_accuracy": 0.6564580559254327,
+    "test_loss_sparse_categorical_crossentropy": 0.8973440527915955,
+    "macro_f1": 0.5151347048289351,
+    "weighted_f1": 0.6852758484222712,
+    "balanced_accuracy": 0.583428751403026,
+    "correct_predictions": 986,
+    "incorrect_predictions": 516,
+    "class_distribution": {
+        "akiec": 52,
+        "bcc": 71,
+        "bkl": 167,
+        "df": 20,
+        "mel": 167,
+        "nv": 1004,
+        "vasc": 21
+    },
+    "class_names": [
+        "akiec",
+        "bcc",
+        "bkl",
+        "df",
+        "mel",
+        "nv",
+        "vasc"
+    ],
+    "per_class_metrics": [
+        {
+            "class": "akiec",
+            "true_positives": 25,
+            "false_positives": 34,
+            "false_negatives": 27,
+            "true_negatives": 1416,
+            "sensitivity": 0.4807692307692308,
+            "specificity": 0.976551724137931,
+            "precision": 0.423728813559322,
+            "f1_score": 0.45045045045045046
+        },
+        {
+            "class": "bcc",
+            "true_positives": 45,
+            "false_positives": 39,
+            "false_negatives": 26,
+            "true_negatives": 1392,
+            "sensitivity": 0.6338028169014085,
+            "specificity": 0.9727463312368972,
+            "precision": 0.5357142857142857,
+            "f1_score": 0.5806451612903226
+        },
+        {
+            "class": "bkl",
+            "true_positives": 65,
+            "false_positives": 102,
+            "false_negatives": 102,
+            "true_negatives": 1233,
+            "sensitivity": 0.38922155688622756,
+            "specificity": 0.9235955056179775,
+            "precision": 0.38922155688622756,
+            "f1_score": 0.38922155688622756
+        },
+        {
+            "class": "df",
+            "true_positives": 11,
+            "false_positives": 19,
+            "false_negatives": 9,
+            "true_negatives": 1463,
+            "sensitivity": 0.55,
+            "specificity": 0.9871794871794872,
+            "precision": 0.36666666666666664,
+            "f1_score": 0.44
+        },
+        {
+            "class": "mel",
+            "true_positives": 99,
+            "false_positives": 243,
+            "false_negatives": 68,
+            "true_negatives": 1092,
+            "sensitivity": 0.592814371257485,
+            "specificity": 0.8179775280898877,
+            "precision": 0.2894736842105263,
+            "f1_score": 0.3889980353634578
+        },
+        {
+            "class": "nv",
+            "true_positives": 726,
+            "false_positives": 60,
+            "false_negatives": 278,
+            "true_negatives": 438,
+            "sensitivity": 0.7231075697211156,
+            "specificity": 0.8795180722891566,
+            "precision": 0.9236641221374046,
+            "f1_score": 0.8111731843575419
+        },
+        {
+            "class": "vasc",
+            "true_positives": 15,
+            "false_positives": 19,
+            "false_negatives": 6,
+            "true_negatives": 1462,
+            "sensitivity": 0.7142857142857143,
+            "specificity": 0.9871708305199189,
+            "precision": 0.4411764705882353,
+            "f1_score": 0.5454545454545454
+        }
+    ]
+}

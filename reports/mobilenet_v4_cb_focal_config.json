@@ -1,0 +1,39 @@
+{
+    "experiment": "MobileNetV2 Class-Balanced Focal Loss",
+    "architecture": "MobileNetV2",
+    "image_size": [
+        160,
+        160
+    ],
+    "batch_size": 8,
+    "head_epochs": 12,
+    "fine_tuning_epochs": 8,
+    "head_learning_rate": 0.001,
+    "fine_learning_rate": 1e-05,
+    "beta": 0.999,
+    "focal_gamma": 2.0,
+    "minimum_class_weight": 0.5,
+    "maximum_class_weight": 5.0,
+    "class_names": [
+        "akiec",
+        "bcc",
+        "bkl",
+        "df",
+        "mel",
+        "nv",
+        "vasc"
+    ],
+    "class_weights": {
+        "akiec": 0.84281986951828,
+        "bcc": 0.5537495613098145,
+        "bkl": 0.45841771364212036,
+        "df": 2.448075294494629,
+        "mel": 0.45841771364212036,
+        "nv": 0.45841771364212036,
+        "vasc": 1.780102014541626
+    },
+    "best_phase": "Fine-tuning",
+    "head_best_validation_loss": 0.29397496581077576,
+    "fine_best_validation_loss": 0.2836042046546936,
+    "final_model_path": "models/mobilenet_v4_cb_focal_final.keras"
+}

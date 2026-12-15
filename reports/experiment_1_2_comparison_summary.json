@@ -1,0 +1,22 @@
+{
+    "experiment_1": "reports\\mobilenet_test_predictions.csv",
+    "experiment_2": "reports\\mobilenet_v2_tempered_test_predictions.csv",
+    "total_test_images": 1502,
+    "same_test_images": true,
+    "same_ground_truth_labels": true,
+    "identical_predictions": 1502,
+    "different_predictions": 0,
+    "identical_prediction_percentage": 100.0,
+    "mean_confidence_difference": 0.0,
+    "max_confidence_difference": 0.0,
+    "e1_probability_column_count": 0,
+    "e2_probability_column_count": 7,
+    "common_probability_column_count": 0,
+    "probability_comparison_status": "UNAVAILABLE",
+    "mean_probability_difference": null,
+    "max_probability_difference": null,
+    "both_correct": 1123,
+    "both_wrong": 379,
+    "experiment_1_only_correct": 0,
+    "experiment_2_only_correct": 0
+}

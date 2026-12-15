@@ -1,0 +1,23 @@
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# TensorFlow and Keras models
+models/*.keras
+models/*.h5
+
+# Raw and processed datasets
+data/raw/
+data/processed/
+
+# Cache and temporary files
+.ipynb_checkpoints/
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/

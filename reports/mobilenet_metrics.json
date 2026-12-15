@@ -1,0 +1,114 @@
+{
+    "model": "Original CNN",
+    "model_path": "models/best_model.keras",
+    "image_size": [
+        224,
+        224
+    ],
+    "batch_size": 8,
+    "test_images": 1502,
+    "test_accuracy": 0.4866844207723036,
+    "test_loss": 1.3164465427398682,
+    "macro_f1": 0.2433566158852237,
+    "weighted_f1": 0.5165150303951502,
+    "balanced_accuracy": 0.32233099071764965,
+    "correct_predictions": 731,
+    "incorrect_predictions": 771,
+    "class_names": [
+        "akiec",
+        "bcc",
+        "bkl",
+        "df",
+        "mel",
+        "nv",
+        "vasc"
+    ],
+    "class_distribution": {
+        "akiec": 52,
+        "bcc": 71,
+        "bkl": 167,
+        "df": 20,
+        "mel": 167,
+        "nv": 1004,
+        "vasc": 21
+    },
+    "per_class_metrics": [
+        {
+            "class": "akiec",
+            "true_positives": 1,
+            "false_positives": 13,
+            "false_negatives": 51,
+            "true_negatives": 1437,
+            "sensitivity": 0.019230769230769232,
+            "specificity": 0.9910344827586207,
+            "precision": 0.07142857142857142,
+            "f1_score": 0.030303030303030304
+        },
+        {
+            "class": "bcc",
+            "true_positives": 35,
+            "false_positives": 160,
+            "false_negatives": 36,
+            "true_negatives": 1271,
+            "sensitivity": 0.49295774647887325,
+            "specificity": 0.8881900768693222,
+            "precision": 0.1794871794871795,
+            "f1_score": 0.2631578947368421
+        },
+        {
+            "class": "bkl",
+            "true_positives": 9,
+            "false_positives": 11,
+            "false_negatives": 158,
+            "true_negatives": 1324,
+            "sensitivity": 0.05389221556886228,
+            "specificity": 0.9917602996254682,
+            "precision": 0.45,
+            "f1_score": 0.0962566844919786
+        },
+        {
+            "class": "df",
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 20,
+            "true_negatives": 1482,
+            "sensitivity": 0.0,
+            "specificity": 1.0,
+            "precision": 0.0,
+            "f1_score": 0.0
+        },
+        {
+            "class": "mel",
+            "true_positives": 127,
+            "false_positives": 490,
+            "false_negatives": 40,
+            "true_negatives": 845,
+            "sensitivity": 0.7604790419161677,
+            "specificity": 0.6329588014981273,
+            "precision": 0.20583468395461912,
+            "f1_score": 0.3239795918367347
+        },
+        {
+            "class": "nv",
+            "true_positives": 551,
+            "false_positives": 75,
+            "false_negatives": 453,
+            "true_negatives": 423,
+            "sensitivity": 0.548804780876494,
+            "specificity": 0.8493975903614458,
+            "precision": 0.8801916932907349,
+            "f1_score": 0.6760736196319018
+        },
+        {
+            "class": "vasc",
+            "true_positives": 8,
+            "false_positives": 22,
+            "false_negatives": 13,
+            "true_negatives": 1459,
+            "sensitivity": 0.38095238095238093,
+            "specificity": 0.9851451721809588,
+            "precision": 0.26666666666666666,
+            "f1_score": 0.3137254901960784
+        }
+    ]
+}

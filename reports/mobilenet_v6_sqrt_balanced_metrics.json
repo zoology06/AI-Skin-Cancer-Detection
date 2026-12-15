@@ -1,0 +1,108 @@
+{
+    "experiment": "Experiment 6 - Square Root Balanced Sampling",
+    "architecture": "MobileNetV2",
+    "sampling": "Square-root inverse frequency",
+    "loss": "Sparse Categorical Crossentropy",
+    "model_path": "models/mobilenet_v6_sqrt_balanced_final.keras",
+    "image_size": [
+        160,
+        160
+    ],
+    "batch_size": 8,
+    "test_images": 1502,
+    "test_accuracy": 0.6025299600532623,
+    "test_loss": 1.2088241577148438,
+    "macro_f1": 0.49846055022593677,
+    "weighted_f1": 0.6414175347489879,
+    "balanced_accuracy": 0.561819069233122,
+    "correct_predictions": 905,
+    "incorrect_predictions": 597,
+    "class_names": [
+        "akiec",
+        "bcc",
+        "bkl",
+        "df",
+        "mel",
+        "nv",
+        "vasc"
+    ],
+    "per_class_metrics": [
+        {
+            "class": "akiec",
+            "true_positives": 20,
+            "false_positives": 30,
+            "false_negatives": 32,
+            "true_negatives": 1420,
+            "sensitivity": 0.38461538461538464,
+            "specificity": 0.9793103448275862,
+            "precision": 0.4,
+            "f1_score": 0.39215686274509803
+        },
+        {
+            "class": "bcc",
+            "true_positives": 43,
+            "false_positives": 57,
+            "false_negatives": 28,
+            "true_negatives": 1374,
+            "sensitivity": 0.6056338028169014,
+            "specificity": 0.960167714884696,
+            "precision": 0.43,
+            "f1_score": 0.5029239766081871
+        },
+        {
+            "class": "bkl",
+            "true_positives": 94,
+            "false_positives": 174,
+            "false_negatives": 73,
+            "true_negatives": 1161,
+            "sensitivity": 0.562874251497006,
+            "specificity": 0.8696629213483146,
+            "precision": 0.35074626865671643,
+            "f1_score": 0.432183908045977
+        },
+        {
+            "class": "df",
+            "true_positives": 9,
+            "false_positives": 14,
+            "false_negatives": 11,
+            "true_negatives": 1468,
+            "sensitivity": 0.45,
+            "specificity": 0.99055330634278,
+            "precision": 0.391304347826087,
+            "f1_score": 0.4186046511627907
+        },
+        {
+            "class": "mel",
+            "true_positives": 99,
+            "false_positives": 270,
+            "false_negatives": 68,
+            "true_negatives": 1065,
+            "sensitivity": 0.592814371257485,
+            "specificity": 0.797752808988764,
+            "precision": 0.2682926829268293,
+            "f1_score": 0.3694029850746269
+        },
+        {
+            "class": "nv",
+            "true_positives": 625,
+            "false_positives": 40,
+            "false_negatives": 379,
+            "true_negatives": 458,
+            "sensitivity": 0.6225099601593626,
+            "specificity": 0.9196787148594378,
+            "precision": 0.9398496240601504,
+            "f1_score": 0.7489514679448772
+        },
+        {
+            "class": "vasc",
+            "true_positives": 15,
+            "false_positives": 12,
+            "false_negatives": 6,
+            "true_negatives": 1469,
+            "sensitivity": 0.7142857142857143,
+            "specificity": 0.9918973666441594,
+            "precision": 0.5555555555555556,
+            "f1_score": 0.625
+        }
+    ]
+}

@@ -1,0 +1,40 @@
+{
+    "experiment": "Experiment 5 - Balanced Sampling",
+    "architecture": "MobileNetV2",
+    "loss": "Sparse Categorical Crossentropy",
+    "sampling": "Equal probability per class",
+    "image_size": [
+        160,
+        160
+    ],
+    "batch_size": 8,
+    "head_epochs": 12,
+    "fine_epochs": 8,
+    "head_learning_rate": 0.0005,
+    "fine_learning_rate": 1e-05,
+    "training_images": 6981,
+    "validation_images": 1532,
+    "steps_per_epoch": 873,
+    "class_names": [
+        "akiec",
+        "bcc",
+        "bkl",
+        "df",
+        "mel",
+        "nv",
+        "vasc"
+    ],
+    "original_class_distribution": {
+        "akiec": 222,
+        "bcc": 361,
+        "bkl": 772,
+        "df": 71,
+        "mel": 773,
+        "nv": 4683,
+        "vasc": 99
+    },
+    "best_phase": "Classification Head",
+    "head_best_validation_loss": 0.873642086982727,
+    "fine_best_validation_loss": 0.8797919750213623,
+    "final_model_path": "models/mobilenet_v5_balanced_final.keras"
+}
