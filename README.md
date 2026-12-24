@@ -30,21 +30,19 @@ HAM10000 is a publicly available collection of dermoscopic images used for acade
 
 The dataset contains seven categories:
 
-| Label | Skin Lesion Category          |
-| ----- | ----------------------------- |
-| AKIEC | Actinic Keratoses             |
-| BCC   | Basal Cell Carcinoma          |
-| BKL   | Benign Keratosis-like Lesions |
-| DF    | Dermatofibroma                |
-| MEL   | Melanoma                      |
-| NV    | Melanocytic Nevi              |
-| VASC  | Vascular Lesions              |
+| Label | Skin Lesion Category |
+|---|---|
+| AKIEC | Actinic Keratoses and Intraepithelial Carcinoma |
+| BCC | Basal Cell Carcinoma |
+| BKL | Benign Keratosis-like Lesions |
+| DF | Dermatofibroma |
+| MEL | Melanoma |
+| NV | Melanocytic Nevi |
+| VASC | Vascular Lesions |
 
 **Important:** The dataset images are not included in this GitHub repository. You need to download the dataset separately and place the files in the correct folders before running the project.
 
 ### Expected Dataset Structure
-
-After downloading and extracting HAM10000, arrange the files like this:
 
 ```text
 data/
@@ -60,14 +58,14 @@ The metadata CSV contains image information and their corresponding class labels
 
 Six different training approaches were implemented and evaluated.
 
-| Experiment | Approach                                       |
-| ---------- | ---------------------------------------------- |
-| 1          | Custom CNN Baseline                            |
-| 2          | MobileNetV2 with Tempered Class Weights        |
-| 3          | MobileNetV2 with Focal Loss                    |
-| 4          | MobileNetV2 with Class-Balanced Focal Loss     |
-| 5          | MobileNetV2 with Balanced Sampling             |
-| 6          | MobileNetV2 with Square-Root Balanced Sampling |
+| Experiment | Approach |
+|---|---|
+| 1 | Custom CNN Baseline |
+| 2 | MobileNetV2 with Tempered Class Weights |
+| 3 | MobileNetV2 with Focal Loss |
+| 4 | MobileNetV2 with Class-Balanced Focal Loss |
+| 5 | MobileNetV2 with Balanced Sampling |
+| 6 | MobileNetV2 with Square-Root Balanced Sampling |
 
 ### Why were different experiments performed?
 
@@ -83,26 +81,90 @@ To investigate this problem, different training strategies were tested:
 - **Balanced Sampling:** Samples classes more evenly during training.
 - **Square-Root Balanced Sampling:** Uses a less aggressive sampling strategy than fully balanced sampling.
 
-## 4. Best Reported Results
+## 4. Final Model Evaluation
 
-Among the six experiments, Experiment 2 currently has the best reported overall performance.
+All six experiments were evaluated using the same test set of 1,502 images.
 
-**Best reported model: MobileNetV2 – Experiment 2**
+### Overall Performance Comparison
+
+| Experiment | Accuracy | Macro F1 | Weighted F1 | Balanced Accuracy |
+|---|---:|---:|---:|---:|
+| Original CNN | 48.67% | 0.2434 | 0.5165 | 32.23% |
+| Tempered Class Weights | **74.77%** | **0.5477** | **0.7440** | 53.29% |
+| Focal Loss | 68.24% | 0.5016 | 0.7039 | 51.64% |
+| Class-Balanced Focal | 72.97% | 0.5380 | 0.7332 | 54.51% |
+| Balanced Sampling | 65.65% | 0.5151 | 0.6853 | **58.34%** |
+| Square-Root Sampling | 60.25% | 0.4985 | 0.6414 | 56.18% |
+
+### Primary Benchmark Model
+
+**MobileNetV2 – Experiment 2: Tempered Class Weights**
+
+Model file:
+
+`models/mobilenet_v2_tempered_final.keras`
 
 | Evaluation Metric | Result |
-| ----------------- | -----: |
-| Accuracy          | 74.77% |
-| Macro F1-score    | 0.5477 |
+|---|---:|
+| Accuracy | **74.77%** |
+| Macro F1-score | 0.5477 |
 | Weighted F1-score | 0.7440 |
-| Balanced Accuracy | 0.5329 |
+| Balanced Accuracy | 53.29% |
+| Correct predictions | 1,123 |
+| Incorrect predictions | 379 |
 
-All six experiments were evaluated using the same 1,502-image test set.
+Experiment 2 achieved the highest accuracy, Macro F1 and Weighted F1 among the six experiments.
+
+### Secondary Research Candidate
+
+**Experiment 5 – MobileNetV2 with Balanced Sampling**
+
+Model file:
+
+`models/mobilenet_v5_balanced_final.keras`
+
+It achieved the highest balanced accuracy of 58.34%, indicating better average sensitivity across the seven classes than the other experiments.
+
+### Class-Wise Sensitivity
+
+| Class | Exp 1 | Exp 2 | Exp 3 | Exp 4 | Exp 5 | Exp 6 |
+|---|---:|---:|---:|---:|---:|---:|
+| AKIEC | 1.92% | 34.62% | 34.62% | 32.69% | **48.08%** | 38.46% |
+| BCC | 49.30% | 53.52% | 56.34% | 54.93% | **63.38%** | 60.56% |
+| BKL | 5.39% | 40.72% | **60.48%** | 38.32% | 38.92% | 56.29% |
+| DF | 0.00% | 45.00% | 30.00% | **55.00%** | **55.00%** | 45.00% |
+| MEL | 76.05% | 47.90% | 46.11% | 52.69% | **59.28%** | **59.28%** |
+| NV | 54.88% | **89.34%** | 76.79% | 86.06% | 72.31% | 62.25% |
+| VASC | 38.10% | 61.90% | 57.14% | 61.90% | **71.43%** | **71.43%** |
+
+### Melanoma Performance
+
+Melanoma detection requires particular attention.
+
+| Experiment | Sensitivity | Precision | F1-score |
+|---|---:|---:|---:|
+| Original CNN | 76.05% | 20.58% | 0.324 |
+| Tempered Class Weights | 47.90% | 40.82% | **0.441** |
+| Focal Loss | 46.11% | 31.69% | 0.376 |
+| Class-Balanced Focal | 52.69% | 35.48% | 0.424 |
+| Balanced Sampling | **59.28%** | 28.95% | 0.389 |
+| Square-Root Sampling | **59.28%** | 26.83% | 0.369 |
+
+Experiment 5 achieved the highest melanoma sensitivity among the MobileNetV2 experiments. However, its melanoma precision was lower than Experiment 2.
+
+None of the experiments is sufficiently validated for clinical melanoma screening.
+
+### Detailed Evaluation Report
+
+For the complete experiment configurations, class-wise metrics, model comparison and limitations, see:
+
+**[FINAL_MODEL_EVALUATION.md](FINAL_MODEL_EVALUATION.md)**
 
 ### Understanding the Metrics
 
 - **Accuracy:** Percentage of total predictions that were correct.
 - **Precision:** How many predictions for a class were actually correct.
-- **Recall:** How many actual images of a class were correctly identified.
+- **Recall / Sensitivity:** How many actual images of a class were correctly identified.
 - **F1-score:** Balance between precision and recall.
 - **Macro F1-score:** Average F1-score across all seven classes, giving each class equal importance.
 - **Weighted F1-score:** Average F1-score that accounts for the number of images in each class.
@@ -112,17 +174,17 @@ A high overall accuracy does not necessarily mean that every skin lesion categor
 
 ## 5. Technologies Used
 
-| Technology         | Purpose                          |
-| ------------------ | -------------------------------- |
-| Python             | Main programming language        |
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
 | TensorFlow / Keras | Deep learning and model training |
-| MobileNetV2        | Transfer learning architecture   |
-| NumPy              | Numerical operations             |
-| Pandas             | Dataset and CSV processing       |
-| Scikit-learn       | Evaluation metrics               |
-| Matplotlib         | Data visualization               |
-| Seaborn            | Confusion matrix visualization   |
-| Pillow / OpenCV    | Image processing                 |
+| MobileNetV2 | Transfer learning architecture |
+| NumPy | Numerical operations |
+| Pandas | Dataset and CSV processing |
+| Scikit-learn | Evaluation metrics |
+| Matplotlib | Data visualization |
+| Seaborn | Confusion matrix visualization |
+| Pillow / OpenCV | Image processing |
 
 ## 6. Project Structure
 
@@ -131,26 +193,24 @@ AI-Skin-Cancer-Detection/
 │
 ├── data/
 │   ├── raw/
-│   │   ├── HAM10000_metadata.csv
-│   │   ├── HAM10000_images_part_1/
-│   │   └── HAM10000_images_part_2/
-│   │
 │   └── splits/
-│       ├── train.csv
-│       ├── validation.csv
-│       └── test.csv
 │
 ├── models/
 │   ├── best_model.keras
-│   ├── final_model.keras
+│   ├── mobilenet_v2_tempered_final.keras
+│   ├── mobilenet_v3_focal_final.keras
+│   ├── mobilenet_v4_cb_focal_final.keras
+│   ├── mobilenet_v5_balanced_final.keras
+│   ├── mobilenet_v6_sqrt_balanced_final.keras
 │   └── class_names.json
 │
 ├── notebooks/
 │
 ├── reports/
-│   ├── confusion_matrix.png
-│   ├── classification_report.txt
-│   └── experiment evaluation files
+│   ├── confusion matrices
+│   ├── classification reports
+│   ├── experiment metrics
+│   └── model_prediction_comparison.csv
 │
 ├── src/
 │   ├── analyze_dataset.py
@@ -162,22 +222,21 @@ AI-Skin-Cancer-Detection/
 │   ├── train_mobilenet_v5_balanced.py
 │   ├── train_mobilenet_v6.py
 │   ├── evaluate_model.py
-│   └── other verification scripts
+│   └── compare_predictions.py
 │
+├── FINAL_MODEL_EVALUATION.md
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
-*Note: Some model and report filenames may vary depending on the experiment.*
+*Note: The actual repository may contain additional scripts, reports and model files. Some dataset and model artifacts are excluded from GitHub.*
 
 ## 7. Getting Started
 
 Follow these steps to run the project on your computer.
 
 ### Step 1: Clone the Repository
-
-Open your terminal and run:
 
 ```bash
 git clone https://github.com/zoology06/AI-Skin-Cancer-Detection.git
@@ -213,8 +272,6 @@ Download the HAM10000 dataset separately, extract the image folders and metadata
 
 ### Step 5: Prepare the Dataset
 
-The dataset splitting script is:
-
 ```bash
 python src/split_dataset.py
 ```
@@ -243,19 +300,24 @@ Each experiment also has its own evaluation script where available.
 
 **Tip:** You do not need to train every model just to explore the existing project. Training requires the dataset and can take time depending on your computer.
 
-## 8. Reproducibility and Verification
+## 8. Prediction Comparison and Verification
 
-The saved Experiment 2 model was evaluated again using the test images.
+The prediction comparison script compares the Original CNN and MobileNetV2 Experiment 2 using matching image IDs.
 
-The verification process reported:
+The comparison covered 1,502 matching test images.
 
-- 1,502 matching image IDs.
-- 1,502 identical predicted labels.
-- No different predicted labels.
-- Matching probability arrays within the reported numerical precision.
-- No ground-truth label mismatches.
+| Comparison | Images |
+|---|---:|
+| Both models correct | 628 |
+| Only Original CNN correct | 103 |
+| Only MobileNetV2 correct | 495 |
+| Both models wrong | 276 |
+| Same predicted labels | 744 |
+| Different predicted labels | 758 |
 
-This check supports reproducibility of the saved model's predictions on the same test set. It does not establish independent clinical validation.
+This comparison demonstrates that the two models produce different predictions on the same test images.
+
+The results support the better overall accuracy of Experiment 2 on this test set. They do not establish independent clinical validation.
 
 ## 9. Can You Test Your Own Skin Images?
 
@@ -271,6 +333,7 @@ A future version could include an image-upload interface and a carefully evaluat
 
 - The model is trained on the HAM10000 dataset.
 - The dataset has class imbalance.
+- Performance varies between different lesion classes.
 - Performance may vary on images from different devices or populations.
 - The model has not been clinically validated.
 - Predictions must not be used to make medical decisions.
