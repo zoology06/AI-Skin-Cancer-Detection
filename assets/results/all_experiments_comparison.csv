@@ -1,0 +1,7 @@
+Experiment,Accuracy,Macro F1,Weighted F1,Balanced Accuracy
+Original CNN,48.6684,24.3357,51.6515,32.2331
+Tempered Class Weights,74.767,54.77,74.4012,53.2867
+Focal Loss,68.2423,50.1616,70.3942,51.6394
+Class-Balanced Focal,72.9694,53.8022,73.3159,54.5143
+Balanced Sampling,65.6458,51.5135,68.5276,58.3429
+Sqrt-Balanced Sampling,60.253,49.8461,64.1418,56.1819
