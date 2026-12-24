@@ -1,0 +1,8 @@
+image_id,actual_class,predicted_class,confidence,correct_prediction
+ISIC_0029659,akiec,akiec,93.49,True
+ISIC_0028155,bcc,mel,64.53,False
+ISIC_0029176,bkl,bcc,58.11,False
+ISIC_0029760,df,mel,47.28,False
+ISIC_0030443,mel,mel,51.3,True
+ISIC_0028239,nv,nv,99.09,True
+ISIC_0028163,vasc,vasc,99.99,True
